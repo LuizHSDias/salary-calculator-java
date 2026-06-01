@@ -1,4 +1,4 @@
-# 💰 Cálculo de Salário Líquido em Java
+# 💰 Procedural vs OOP: Cálculo de Salário em Java
 
 Este projeto foi desenvolvido com o objetivo de demonstrar duas abordagens para resolver o mesmo problema: o cálculo do salário líquido de um funcionário a partir do salário bruto.
 
@@ -57,7 +57,7 @@ JAVA-SPRING
 
 ---
 
-# 🔹 Implementação Procedural
+## 🔹 Implementação Procedural
 
 Arquivo:
 
@@ -89,7 +89,7 @@ Double salarioReal = salarioAtual - (imposto + previdencia);
 
 ---
 
-# 🔹 Implementação Orientada a Objetos
+## 🔹 Implementação Orientada a Objetos
 
 Pasta:
 
@@ -99,7 +99,7 @@ oop/
 
 Nesta versão o sistema foi dividido em entidades e serviços, seguindo boas práticas de desenvolvimento orientado a objetos.
 
-## Classe Employee
+### Classe Employee
 
 Representa um funcionário.
 
@@ -110,9 +110,7 @@ private double grossSalary;
 
 Responsável por armazenar os dados do funcionário.
 
----
-
-## Classe TaxaService
+### Classe TaxaService
 
 Responsável pelo cálculo do imposto.
 
@@ -122,9 +120,7 @@ public double taxa(double amount){
 }
 ```
 
----
-
-## Classe PensionService
+### Classe PensionService
 
 Responsável pelo cálculo da previdência.
 
@@ -134,9 +130,7 @@ public double discount(double amount){
 }
 ```
 
----
-
-## Classe SalaryService
+### Classe SalaryService
 
 Responsável por calcular o salário líquido utilizando os demais serviços.
 
@@ -148,9 +142,7 @@ public double netSalary(Employee employee) {
 }
 ```
 
----
-
-## Classe Programa
+### Classe Programa
 
 Classe principal responsável pela interação com o usuário.
 
@@ -164,19 +156,7 @@ double netSalary = salaryService.netSalary(employee);
 
 ---
 
-# 📊 Comparação das Abordagens
-
-| Critério | Procedural | Orientação a Objetos |
-|-----------|------------|----------------------|
-| Organização | ⭐⭐ | ⭐⭐⭐⭐⭐ |
-| Reutilização | ⭐⭐ | ⭐⭐⭐⭐⭐ |
-| Manutenção | ⭐⭐ | ⭐⭐⭐⭐⭐ |
-| Escalabilidade | ⭐⭐ | ⭐⭐⭐⭐⭐ |
-| Separação de Responsabilidades | ❌ | ✅ |
-
----
-
-# 🎯 Conceitos Aplicados
+## 🎯 Conceitos Aplicados
 
 - Programação Procedural
 - Programação Orientada a Objetos
@@ -188,34 +168,51 @@ double netSalary = salaryService.netSalary(employee);
 
 ---
 
-# 🚀 Como Executar
+## 🚀 Como Executar
 
-### Compilar
+### Pré-requisitos
+
+- Java JDK 8 ou superior instalado.
+- VS Code com Extension Pack for Java (opcional).
+
+### Versão Procedural
+
+Entre na pasta `procedural`:
 
 ```bash
-javac *.java
-```
-
-### Executar
-
-Versão procedural:
-
-```bash
+cd procedural
+javac Exemplo.java
 java Exemplo
 ```
 
-Versão orientada a objetos:
+### Versão Orientada a Objetos
+
+Na pasta raiz do projeto:
 
 ```bash
-java app.Programa
+javac oop/app/*.java oop/entities/*.java oop/services/*.java
+java oop.app.Programa
 ```
+
+### Utilizando o VS Code
+
+1. Abra o projeto no VS Code.
+2. Execute `procedural/Exemplo.java` para a versão procedural.
+3. Execute `oop/app/Programa.java` para a versão orientada a objetos.
 
 ---
 
-# 👨‍💻 Autor
+## 👨‍💻 Autor
 
 **Luiz Henrique**
 
 Estudante de Engenharia de Computação no CEFET-MG.
 
----
+### Áreas de Interesse
+
+- Java
+- Spring Boot
+- Desenvolvimento Backend
+- APIs REST
+- Banco de Dados
+- Arquitetura de Software
