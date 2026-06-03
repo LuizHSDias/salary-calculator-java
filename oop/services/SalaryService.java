@@ -4,11 +4,16 @@ import oop.entities.Employee;
 
 public class SalaryService {
 
-    // FORMA ERRADA!!
-    TaxaService taxaService = new TaxaService();
-    PensionService pensionService = new PensionService();
+    private TaxaService taxaService;
+    private PensionService pensionService;
+
+    public SalaryService(TaxaService taxaService, PensionService pensionService){
+        this.taxaService = taxaService;
+        this.pensionService = pensionService;
+    }
 
     public double netSalary(Employee employee) {
-        return employee.getGrossSalary() - taxaService.taxa(employee.getGrossSalary()) - pensionService.discount(employee.getGrossSalary());
+        return employee.getGrossSalary() - taxaService.taxa(employee.getGrossSalary())
+                - pensionService.discount(employee.getGrossSalary());
     }
 }

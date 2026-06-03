@@ -1,9 +1,10 @@
 package oop.app;
 
 import java.util.Scanner;
-
 import oop.entities.Employee;
+import oop.services.PensionService;
 import oop.services.SalaryService;
+import oop.services.TaxaService;
 
 public class Programa {
     public static void main(String[] args) {
@@ -18,7 +19,10 @@ public class Programa {
 
         Employee employee = new Employee(name, grossSalary);
 
-        SalaryService salaryService = new SalaryService();
+        TaxaService taxaService = new TaxaService();
+        PensionService pensionService = new PensionService();
+
+        SalaryService salaryService = new SalaryService(taxaService, pensionService);
 
         double netSalary = salaryService.netSalary(employee);
         System.out.printf("Salário líquido = %.2f%n", netSalary);
