@@ -2,6 +2,7 @@ package oop.app;
 
 import java.util.Scanner;
 import oop.entities.Employee;
+import oop.services.BrazilTaxaService;
 import oop.services.PensionService;
 import oop.services.SalaryService;
 import oop.services.TaxaService;
@@ -19,7 +20,7 @@ public class Programa {
 
         Employee employee = new Employee(name, grossSalary);
 
-        TaxaService taxaService = new TaxaService();
+        TaxaService taxaService = new BrazilTaxaService();
         PensionService pensionService = new PensionService();
 
         SalaryService salaryService = new SalaryService(taxaService, pensionService);
