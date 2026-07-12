@@ -2,10 +2,6 @@
 
 > Comparação entre Programação Procedural e Programação Orientada a Objetos (OOP) utilizando Java.
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![OOP](https://img.shields.io/badge/OOP-Project-blue)
-![Status](https://img.shields.io/badge/status-Concluído-brightgreen)
-
 ---
 
 ## 📖 Sobre o Projeto
