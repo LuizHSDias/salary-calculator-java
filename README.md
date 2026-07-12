@@ -1,8 +1,21 @@
-# 💰 Procedural vs OOP: Cálculo de Salário em Java
+# 💰 Salary Calculator Java
 
-Este projeto foi desenvolvido com o objetivo de demonstrar duas abordagens para resolver o mesmo problema: o cálculo do salário líquido de um funcionário a partir do salário bruto.
+> Comparação entre Programação Procedural e Programação Orientada a Objetos (OOP) utilizando Java.
 
-O projeto apresenta uma evolução da solução, saindo de uma implementação procedural para uma implementação utilizando conceitos de Orientação a Objetos (OO) e separação de responsabilidades.
+![Java](https://img.shields.io/badge/Java-17-orange)
+![OOP](https://img.shields.io/badge/OOP-Project-blue)
+![Status](https://img.shields.io/badge/status-Concluído-brightgreen)
+
+---
+
+## 📖 Sobre o Projeto
+
+Este projeto implementa um sistema simples para cálculo do salário líquido de um funcionário utilizando **duas abordagens diferentes**:
+
+- Programação Procedural
+- Programação Orientada a Objetos (OOP)
+
+O objetivo é demonstrar como a orientação a objetos melhora a organização, reutilização e manutenção do código em comparação com uma solução procedural.
 
 ---
 
@@ -13,7 +26,7 @@ O programa recebe:
 - Nome do funcionário
 - Salário bruto
 
-E calcula:
+e calcula automaticamente:
 
 - Imposto (20%)
 - Previdência (10%)
@@ -22,13 +35,14 @@ E calcula:
 ### Fórmula
 
 ```text
-Salário Líquido = Salário Bruto - Imposto - Previdência
+Salário Líquido = Salário Bruto − Imposto − Previdência
 ```
 
-Onde:
+onde
 
 ```text
 Imposto = 20% do salário bruto
+
 Previdência = 10% do salário bruto
 ```
 
@@ -37,7 +51,7 @@ Previdência = 10% do salário bruto
 ## 📁 Estrutura do Projeto
 
 ```text
-JAVA-SPRING
+salary-calculator-java
 │
 ├── oop
 │   ├── app
@@ -51,13 +65,15 @@ JAVA-SPRING
 │       ├── SalaryService.java
 │       └── TaxaService.java
 │
-└── procedural
-    └── Exemplo.java
+├── procedural
+│   └── Exemplo.java
+│
+└── README.md
 ```
 
 ---
 
-## 🔹 Implementação Procedural
+# 🔹 Versão Procedural
 
 Arquivo:
 
@@ -65,54 +81,48 @@ Arquivo:
 procedural/Exemplo.java
 ```
 
-Nesta versão toda a lógica é implementada diretamente no método `main`.
+Toda a lógica do sistema fica concentrada no método `main`.
 
-### Características
-
-- Simples
-- Fácil de entender para iniciantes
-- Poucas classes
-
-### Exemplo do cálculo
+### Exemplo
 
 ```java
 Double imposto = salarioAtual * 0.20;
 Double previdencia = salarioAtual * 0.10;
-Double salarioReal = salarioAtual - (imposto + previdencia);
+
+Double salarioReal =
+    salarioAtual - (imposto + previdencia);
 ```
 
-### Limitações
+### Características
 
-- Baixa reutilização de código
-- Difícil manutenção em sistemas maiores
-- Forte acoplamento
+✅ Simples
+
+✅ Fácil para iniciantes
+
+❌ Forte acoplamento
+
+❌ Pouca reutilização
+
+❌ Difícil manutenção
 
 ---
 
-## 🔹 Implementação Orientada a Objetos
+# 🔹 Versão Orientada a Objetos
 
-Pasta:
+A solução foi dividida em entidades e serviços.
 
-```text
-oop/
-```
+## Employee
 
-Nesta versão o sistema foi dividido em entidades e serviços, seguindo boas práticas de desenvolvimento orientado a objetos.
-
-### Classe Employee
-
-Representa um funcionário.
+Representa o funcionário.
 
 ```java
 private String name;
 private double grossSalary;
 ```
 
-Responsável por armazenar os dados do funcionário.
+## TaxaService
 
-### Classe TaxaService
-
-Responsável pelo cálculo do imposto.
+Calcula o imposto.
 
 ```java
 public double taxa(double amount){
@@ -120,9 +130,9 @@ public double taxa(double amount){
 }
 ```
 
-### Classe PensionService
+## PensionService
 
-Responsável pelo cálculo da previdência.
+Calcula a previdência.
 
 ```java
 public double discount(double amount){
@@ -130,29 +140,29 @@ public double discount(double amount){
 }
 ```
 
-### Classe SalaryService
+## SalaryService
 
-Responsável por calcular o salário líquido utilizando os demais serviços.
+Responsável pelo cálculo do salário líquido.
 
 ```java
-public double netSalary(Employee employee) {
+public double netSalary(Employee employee){
     return employee.getGrossSalary()
-           - taxaService.taxa(employee.getGrossSalary())
-           - pensionService.discount(employee.getGrossSalary());
+        - taxaService.taxa(employee.getGrossSalary())
+        - pensionService.discount(employee.getGrossSalary());
 }
 ```
 
-### Classe Programa
+---
 
-Classe principal responsável pela interação com o usuário.
+## 📊 Comparação
 
-```java
-Employee employee = new Employee(name, grossSalary);
-
-SalaryService salaryService = new SalaryService();
-
-double netSalary = salaryService.netSalary(employee);
-```
+| Procedural | OOP |
+|------------|-----|
+| Uma única classe | Diversas classes |
+| Lógica centralizada | Responsabilidades separadas |
+| Difícil manutenção | Fácil manutenção |
+| Baixa reutilização | Alta reutilização |
+| Forte acoplamento | Baixo acoplamento |
 
 ---
 
@@ -161,58 +171,49 @@ double netSalary = salaryService.netSalary(employee);
 - Programação Procedural
 - Programação Orientada a Objetos
 - Encapsulamento
-- Classes e Objetos
-- Camada de Serviços (Service Layer)
+- Service Layer
 - Separação de Responsabilidades
 - Reutilização de Código
+- Organização em Pacotes
 
 ---
 
-## 🚀 Como Executar
+## ▶ Como Executar
 
-### Pré-requisitos
+### Clonar o projeto
 
-- Java JDK 8 ou superior instalado.
-- VS Code com Extension Pack for Java (opcional).
+```bash
+git clone https://github.com/LuizHSDias/salary-calculator-java.git
+```
 
-### Versão Procedural
-
-Entre na pasta `procedural`:
+### Executar a versão procedural
 
 ```bash
 cd procedural
+
 javac Exemplo.java
+
 java Exemplo
 ```
 
-### Versão Orientada a Objetos
-
-Na pasta raiz do projeto:
+### Executar a versão OOP
 
 ```bash
 javac oop/app/*.java oop/entities/*.java oop/services/*.java
+
 java oop.app.Programa
 ```
-
-### Utilizando o VS Code
-
-1. Abra o projeto no VS Code.
-2. Execute `procedural/Exemplo.java` para a versão procedural.
-3. Execute `oop/app/Programa.java` para a versão orientada a objetos.
-
 ---
 
 ## 👨‍💻 Autor
 
 **Luiz Henrique**
 
-Estudante de Engenharia de Computação no CEFET-MG.
+Estudante de Engenharia de Computação — CEFET-MG
 
-### Áreas de Interesse
+### Tecnologias
 
 - Java
-- Spring Boot
-- Desenvolvimento Backend
-- APIs REST
-- Banco de Dados
-- Arquitetura de Software
+- Programação Orientada a Objetos
+- Service Layer
+- VS Code
