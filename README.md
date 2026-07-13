@@ -1,188 +1,124 @@
-# 💰 Salary Calculator Java
+# ☕ Java: Da Programação Procedural ao Spring Boot
 
-> Comparação entre Programação Procedural e Programação Orientada a Objetos (OOP) utilizando Java.
+Este repositório reúne projetos desenvolvidos durante meus estudos em **Java**, demonstrando a evolução desde a programação procedural até o desenvolvimento de APIs REST utilizando **Spring Boot**.
 
----
-
-## 📖 Sobre o Projeto
-
-Este projeto implementa um sistema simples para cálculo do salário líquido de um funcionário utilizando **duas abordagens diferentes**:
-
-- Programação Procedural
-- Programação Orientada a Objetos (OOP)
-
-O objetivo é demonstrar como a orientação a objetos melhora a organização, reutilização e manutenção do código em comparação com uma solução procedural.
+O objetivo é consolidar conceitos fundamentais da linguagem e aplicar boas práticas de desenvolvimento de software.
 
 ---
 
-## 📋 Problema
-
-O programa recebe:
-
-- Nome do funcionário
-- Salário bruto
-
-e calcula automaticamente:
-
-- Imposto (20%)
-- Previdência (10%)
-- Salário líquido
-
-### Fórmula
+## 📂 Estrutura do Repositório
 
 ```text
-Salário Líquido = Salário Bruto − Imposto − Previdência
-```
-
-onde
-
-```text
-Imposto = 20% do salário bruto
-
-Previdência = 10% do salário bruto
-```
-
----
-
-## 📁 Estrutura do Projeto
-
-```text
-salary-calculator-java
+JAVA-SPRING
 │
-├── oop
-│   ├── app
-│   │   └── Programa.java
-│   │
-│   ├── entities
-│   │   └── Employee.java
-│   │
-│   └── services
-│       ├── PensionService.java
-│       ├── SalaryService.java
-│       └── TaxaService.java
+├── API/
+│   └── API REST desenvolvida com Spring Boot
 │
-├── procedural
-│   └── Exemplo.java
+├── oop/
+│   └── Sistema de cálculo de salário utilizando
+│       Programação Orientada a Objetos
 │
-└── README.md
+└── procedural/
+    └── Sistema de cálculo de salário utilizando
+        Programação Procedural
 ```
 
 ---
 
-# 🔹 Versão Procedural
+# 📁 Projetos
 
-Arquivo:
+## 🔹 Programação Procedural
 
-```text
-procedural/Exemplo.java
-```
+Implementação do cálculo do salário líquido utilizando apenas estruturas básicas da linguagem Java.
 
-Toda a lógica do sistema fica concentrada no método `main`.
+### Conceitos
 
-### Exemplo
-
-```java
-Double imposto = salarioAtual * 0.20;
-Double previdencia = salarioAtual * 0.10;
-
-Double salarioReal =
-    salarioAtual - (imposto + previdencia);
-```
-
-### Características
-
-✅ Simples
-
-✅ Fácil para iniciantes
-
-❌ Forte acoplamento
-
-❌ Pouca reutilização
-
-❌ Difícil manutenção
+- Variáveis
+- Entrada e saída de dados
+- Estruturas condicionais
+- Operações matemáticas
+- Método `main`
 
 ---
 
-# 🔹 Versão Orientada a Objetos
+## 🔹 Programação Orientada a Objetos (OOP)
 
-A solução foi dividida em entidades e serviços.
+Refatoração do mesmo problema utilizando os principais conceitos da orientação a objetos.
 
-## Employee
+### Conceitos
 
-Representa o funcionário.
-
-```java
-private String name;
-private double grossSalary;
-```
-
-## TaxaService
-
-Calcula o imposto.
-
-```java
-public double taxa(double amount){
-    return amount * 0.2;
-}
-```
-
-## PensionService
-
-Calcula a previdência.
-
-```java
-public double discount(double amount){
-    return amount * 0.1;
-}
-```
-
-## SalaryService
-
-Responsável pelo cálculo do salário líquido.
-
-```java
-public double netSalary(Employee employee){
-    return employee.getGrossSalary()
-        - taxaService.taxa(employee.getGrossSalary())
-        - pensionService.discount(employee.getGrossSalary());
-}
-```
+- Classes
+- Objetos
+- Encapsulamento
+- Camada de Serviços
+- Separação de responsabilidades
+- Reutilização de código
 
 ---
 
-## 📊 Comparação
+## 🔹 API REST com Spring Boot
 
-| Procedural | OOP |
-|------------|-----|
-| Uma única classe | Diversas classes |
-| Lógica centralizada | Responsabilidades separadas |
-| Difícil manutenção | Fácil manutenção |
-| Baixa reutilização | Alta reutilização |
-| Forte acoplamento | Baixo acoplamento |
+Projeto desenvolvido utilizando **Spring Boot**, aplicando conceitos modernos para construção de aplicações backend.
+
+### Tecnologias
+
+- Java
+- Spring Boot
+- Spring Web
+- Maven
+
+### Funcionalidades
+
+- API REST
+- Endpoints HTTP
+- Organização em camadas
+- Controllers
+- Services
+- Injeção de Dependência
+
+> Conforme avanço nos estudos, novas funcionalidades serão adicionadas à API.
 
 ---
 
-## 🎯 Conceitos Aplicados
+# 🚀 Tecnologias
+
+- Java
+- Spring Boot
+- Maven
+- Git
+- GitHub
+
+---
+
+# 🎯 Objetivos de Aprendizagem
+
+Durante o desenvolvimento destes projetos foram praticados conceitos como:
 
 - Programação Procedural
 - Programação Orientada a Objetos
 - Encapsulamento
-- Service Layer
-- Separação de Responsabilidades
-- Reutilização de Código
-- Organização em Pacotes
+- Polimorfismo
+- Abstração
+- Camada de Serviços
+- Arquitetura em Camadas
+- Desenvolvimento de APIs REST
+- Spring Boot
+- Injeção de Dependência
+- Organização de projetos Maven
 
 ---
 
-## ▶ Como Executar
+# ▶ Como executar
 
-### Clonar o projeto
+## Clone o repositório
 
 ```bash
-git clone https://github.com/LuizHSDias/salary-calculator-java.git
+git clone https://github.com/LuizHSDias/Salary-Calculator-Java.git
+
+cd JAVA-SPRING
 ```
 
-### Executar a versão procedural
+### Projeto Procedural
 
 ```bash
 cd procedural
@@ -192,24 +128,62 @@ javac Exemplo.java
 java Exemplo
 ```
 
-### Executar a versão OOP
-
-```bash
-javac oop/app/*.java oop/entities/*.java oop/services/*.java
-
-java oop.app.Programa
-```
 ---
 
-## 👨‍💻 Autor
+### Projeto Orientado a Objetos
+
+```bash
+cd oop
+
+javac app/*.java entities/*.java services/*.java
+
+java app.Programa
+```
+
+---
+
+### Projeto Spring Boot
+
+```bash
+cd API
+
+mvn spring-boot:run
+```
+
+Após iniciar a aplicação, a API ficará disponível em:
+
+```
+http://localhost:8080
+```
+
+---
+
+# 📚 Evolução dos Estudos
+
+✔ Programação Procedural
+
+✔ Programação Orientada a Objetos
+
+✔ Java Collections
+
+✔ Maven
+
+✔ Spring Boot
+
+🔄 Spring Data JPA
+
+🔄 Banco de Dados
+
+🔄 Spring Security
+
+🔄 JWT
+
+🔄 Docker
+
+---
+
+# 👨‍💻 Autor
 
 **Luiz Henrique**
 
-Estudante de Engenharia de Computação — CEFET-MG
-
-### Tecnologias
-
-- Java
-- Programação Orientada a Objetos
-- Service Layer
-- VS Code
+Estudante de Engenharia de Computação – CEFET-MG
